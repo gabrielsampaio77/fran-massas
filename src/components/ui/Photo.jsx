@@ -9,7 +9,8 @@ export default function Photo({ image, className = '', imgClassName = '', priori
   const [failed, setFailed] = useState(!image?.src)
 
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    // 'relative' só quando o pai não pediu outro posicionamento (absolute/fixed).
+    <div className={`${/\b(absolute|fixed)\b/.test(className) ? '' : 'relative '}overflow-hidden ${className}`}>
       {failed ? (
         <Illustration art={image?.art} title={image?.alt} className="absolute inset-0 h-full w-full" />
       ) : (
