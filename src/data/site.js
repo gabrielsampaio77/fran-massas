@@ -235,6 +235,11 @@ export const products = [
   P('festa-mini-pasteis', 'Mini pastéis', 'festa', 11000, { unit: 'cento' }),
 ]
 
+// Itens sem foto usam a ilustração desenhada em /public/images/ilustracoes/<id>.webp
+for (const p of products) {
+  if (!p.image) p.image = { src: `/images/ilustracoes/${p.id}.webp`, alt: `Ilustração: ${p.name}`, illustrative: 'ilustração' }
+}
+
 export const formatBRL = (cents) => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 export const priceLabel = (p) => `${formatBRL(p.price)}${units[p.unit].suffix}`
 /** Quantidade legível: 2 · 1,5 kg · 50 un. */
