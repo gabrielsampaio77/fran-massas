@@ -133,7 +133,7 @@ export const products = [
   // Doces
   P('cuca-g', 'Cuca alemã grande', 'doces', 2400, { description: 'Temos várias opções de recheio.', featured: true, ...photo('cuca-alema', 'Cucas alemãs com farofa crocante') }),
   P('cuca-m', 'Cuca alemã média', 'doces', 1200, { description: 'Temos várias opções de recheio.', ...photo('cuca-alema', 'Cucas alemãs com farofa crocante') }),
-  P('sonho', 'Sonho', 'doces', 600, { description: 'Temos várias opções de recheio.', featured: true, ...photo('sonhos', 'Sonhos recheados polvilhados com açúcar') }),
+  P('sonho', 'Sonho', 'doces', 700, { description: 'Temos várias opções de recheio.', featured: true, ...photo('sonhos', 'Sonhos recheados polvilhados com açúcar') }),
   P('fatias-hungaras', 'Fatias húngaras', 'doces', 1500, { description: 'Massa doce com recheio de coco, molhada com calda e leite condensado.', ...photo('fatias-hungaras', 'Fatias húngaras com coco') }),
   P('lua-de-mel', 'Lua de mel', 'doces', 600, photo('lua-de-mel-real', 'Lua de mel coberto com coco')),
   P('cueca-virada', 'Cueca virada', 'doces', 1000, photo('cueca-virada-real', 'Cuecas viradas com açúcar e canela')),
@@ -199,7 +199,7 @@ export const products = [
   P('cafe-com-leite', 'Café com leite', 'cafeteria', 500, refPhoto('cafe-com-leite', 'Café com leite')),
   P('leite-toddy', 'Leite com Toddy', 'cafeteria', 500, refPhoto('leite-toddy', 'Leite com Toddy')),
   P('cafe-expresso', 'Café expresso', 'cafeteria', 500, refPhoto('cafe-expresso', 'Café expresso')),
-  P('cafe-gelado', 'Café gelado', 'cafeteria', 1200, { description: 'Café expresso com leite condensado, chantili e Ovomaltine.', featured: true, ...photo('cafe-gelado', 'Café gelado com chantili e Ovomaltine') }),
+  P('cafe-gelado', 'Café gelado', 'cafeteria', 1000, { description: 'Café expresso com leite condensado, chantili e Ovomaltine.', featured: true, ...photo('cafe-gelado', 'Café gelado com chantili e Ovomaltine') }),
   P('capuccino-tradicional-p', 'Capuccino tradicional P', 'cafeteria', 800, refPhoto('capuccino-tradicional-p', 'Capuccino tradicional P')),
   P('capuccino-tradicional-g', 'Capuccino tradicional G', 'cafeteria', 1200, refPhoto('capuccino-tradicional-g', 'Capuccino tradicional G')),
   P('capuccino-gourmet-p', 'Capuccino gourmet P', 'cafeteria', 1100, refPhoto('capuccino-gourmet-p', 'Capuccino gourmet P')),
