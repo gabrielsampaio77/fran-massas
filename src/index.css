@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-white font-sans text-cocoa antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-serif;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-caramel ring-offset-2 ring-offset-cream;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply text-sm font-medium text-caramel-dark;
+  }
+  .section-title {
+    @apply font-serif text-3xl font-semibold leading-tight text-cocoa sm:text-4xl lg:text-[2.75rem];
+  }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition duration-300 ease-out;
+  }
+  .btn-primary {
+    @apply btn bg-butter text-cocoa shadow-soft hover:-translate-y-0.5 hover:bg-[#f2cd5e] hover:shadow-lift;
+  }
+  .btn-caramel {
+    @apply btn bg-caramel-dark text-white shadow-soft hover:-translate-y-0.5 hover:bg-[#87562a] hover:shadow-lift;
+  }
+  .btn-ghost {
+    @apply btn border border-caramel/40 bg-white/70 text-caramel-dark hover:-translate-y-0.5 hover:border-caramel hover:bg-white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
