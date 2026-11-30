@@ -13,14 +13,17 @@ function MenuItem({ product }) {
   return (
     <li className="flex items-center gap-3 rounded-2xl border border-[#F3E7D3] bg-white p-3 transition-shadow hover:shadow-soft sm:gap-4">
       {product.image ? (
-        <Photo image={product.image} className="h-16 w-16 shrink-0 rounded-xl sm:h-[4.5rem] sm:w-[4.5rem]" />
+        <Photo image={{ ...product.image, illustrative: false }} className="h-16 w-16 shrink-0 rounded-xl sm:h-[4.5rem] sm:w-[4.5rem]" />
       ) : (
         <CategoryTile category={product.category} className="h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]" />
       )}
       <div className="min-w-0 flex-1">
         <h4 className="font-sans text-[15.5px] font-bold leading-snug text-cocoa">{product.name}</h4>
         {product.description && <p className="mt-0.5 text-[13.5px] leading-snug text-cocoa/65">{product.description}</p>}
-        <p className="mt-1 whitespace-nowrap text-[15px] font-bold text-caramel-dark">{priceLabel(product)}</p>
+        <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
+          <span className="whitespace-nowrap text-[15px] font-bold text-caramel-dark">{priceLabel(product)}</span>
+          {product.image?.illustrative && <span className="text-[11.5px] text-cocoa/45">foto ilustrativa</span>}
+        </p>
       </div>
       <AddToCart product={product} compact className="w-[118px] shrink-0 sm:w-[132px]" />
     </li>

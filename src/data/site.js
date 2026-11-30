@@ -112,34 +112,36 @@ export const categories = [
 
 const P = (id, name, category, price, extra = {}) => ({ id, name, category, price, unit: 'un', ...extra })
 const photo = (file, alt) => ({ image: img(file, alt) })
+// Imagem de referência (não é foto da própria padaria): exibe "foto ilustrativa".
+const refPhoto = (file, alt) => ({ image: { ...img(file, alt), illustrative: true } })
 
 export const products = [
   // Pães
-  P('pao-frances', 'Pão francês', 'paes', 1600, { unit: 'kg' }),
+  P('pao-frances', 'Pão francês', 'paes', 1600, { unit: 'kg', ...refPhoto('pao-frances', 'Pães franceses na cesta') }),
   P('pao-caseiro', 'Pão caseiro', 'paes', 1200, { description: 'Massa meio adocicada e super macia.', ...photo('pao-caseiro', 'Pães caseiros') }),
   P('pao-de-milho', 'Pão de milho', 'paes', 1300, { description: 'Massa saborosa com gostinho de milho.', ...photo('pao-de-milho', 'Pão de milho') }),
   P('pao-integral', 'Pão 100% integral', 'paes', 2000, { description: 'Feito com açúcar mascavo, aveia, linhaça e castanha.', featured: true, ...photo('pao-integral', 'Pães 100% integrais') }),
   P('bisnaguinhas', 'Bisnaguinhas', 'paes', 1000, { description: 'Massa amanteigada, super macia e saborosa.', ...photo('bisnaguinhas', 'Bisnaguinhas') }),
-  P('torrada', 'Torrada', 'paes', 800),
+  P('torrada', 'Torrada', 'paes', 800, refPhoto('torrada', 'Fatias de torrada')),
 
   // Pães recheados
   P('pao-de-frango', 'Pão de frango com Catupiry', 'recheados', 1800, { description: 'Um pão recheado com um delicioso frango cremoso e Catupiry.', featured: true, ...photo('pao-frango-catupiry', 'Pão recheado de frango com Catupiry') }),
   P('pao-pizza', 'Pão pizza', 'recheados', 1600, { description: 'Recheio de queijo, calabresa, tomate, Catupiry e orégano.', ...photo('pao-pizza', 'Pão pizza com gergelim e orégano') }),
   P('pao-doce-doce-de-leite', 'Pão doce com doce de leite', 'recheados', 1600, { description: 'Massa leve, macia e com um recheio de doce de leite.', featured: true, ...photo('pao-doce-doce-de-leite', 'Pão doce trançado com doce de leite') }),
-  P('pao-doce-leite-condensado', 'Pão doce com leite condensado', 'recheados', 1300),
+  P('pao-doce-leite-condensado', 'Pão doce com leite condensado', 'recheados', 1300, refPhoto('pao-doce-leite-condensado', 'Pães doces com leite condensado e coco')),
 
   // Doces
   P('cuca-g', 'Cuca alemã grande', 'doces', 2400, { description: 'Temos várias opções de recheio.', featured: true, ...photo('cuca-alema', 'Cucas alemãs com farofa crocante') }),
   P('cuca-m', 'Cuca alemã média', 'doces', 1200, { description: 'Temos várias opções de recheio.', ...photo('cuca-alema', 'Cucas alemãs com farofa crocante') }),
   P('sonho', 'Sonho', 'doces', 600, { description: 'Temos várias opções de recheio.', featured: true, ...photo('sonhos', 'Sonhos recheados polvilhados com açúcar') }),
   P('fatias-hungaras', 'Fatias húngaras', 'doces', 1500, { description: 'Massa doce com recheio de coco, molhada com calda e leite condensado.', ...photo('fatias-hungaras', 'Fatias húngaras com coco') }),
-  P('lua-de-mel', 'Lua de mel', 'doces', 600),
-  P('cueca-virada', 'Cueca virada', 'doces', 1000),
-  P('rosca-creme', 'Rosca com creme', 'doces', 150),
-  P('nozinho', 'Nozinho', 'doces', 4490, { unit: 'kg' }),
-  P('brigadeiro', 'Brigadeiro', 'doces', 500),
-  P('palha-italiana', 'Palha italiana', 'doces', 1000),
-  P('mousse', 'Mousse', 'doces', 1300),
+  P('lua-de-mel', 'Lua de mel', 'doces', 600, refPhoto('lua-de-mel', 'Doces lua de mel com coco')),
+  P('cueca-virada', 'Cueca virada', 'doces', 1000, refPhoto('cueca-virada', 'Cuecas viradas com açúcar e canela')),
+  P('rosca-creme', 'Rosca com creme', 'doces', 150, refPhoto('rosca-creme', 'Rosca com creme e coco')),
+  P('nozinho', 'Nozinho', 'doces', 4490, { unit: 'kg', ...refPhoto('nozinho', 'Nozinhos com açúcar e canela') }),
+  P('brigadeiro', 'Brigadeiro', 'doces', 500, refPhoto('brigadeiro', 'Brigadeiros')),
+  P('palha-italiana', 'Palha italiana', 'doces', 1000, refPhoto('palha-italiana', 'Pedaços de palha italiana')),
+  P('mousse', 'Mousse', 'doces', 1300, refPhoto('mousse', 'Taça de mousse')),
 
   // Bolos
   P('bolo-confeitado', 'Bolo confeitado', 'bolos', 6000, { unit: 'kg' }),
