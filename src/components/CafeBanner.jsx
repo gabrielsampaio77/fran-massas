@@ -26,11 +26,11 @@ function FloatingCard({ product, className, delay, floatDelay = 0 }) {
         <motion.div
           whileHover={{ y: -6, rotate: -1.5, scale: 1.04 }}
           transition={{ type: 'spring', stiffness: 300, damping: 18 }}
-          className="group/card flex w-[200px] items-center gap-3 rounded-2xl bg-white p-2.5 pr-3 shadow-lift sm:w-[220px]"
+          className="group/card flex w-[215px] items-center gap-3 rounded-2xl bg-white p-2.5 pr-3 shadow-lift sm:w-[235px]"
         >
           <Photo image={product.image} className="h-14 w-14 shrink-0 rounded-xl transition-transform duration-500 group-hover/card:scale-110" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[14px] font-bold leading-tight text-cocoa">{product.name}</p>
+            <p className="text-[14px] font-bold leading-tight text-cocoa">{product.name}</p>
             <p className="mt-0.5 text-[13px] font-semibold text-caramel-dark">{priceLabel(product)}</p>
           </div>
           <button
