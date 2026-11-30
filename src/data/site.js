@@ -135,26 +135,26 @@ export const products = [
   P('cuca-m', 'Cuca alemã média', 'doces', 1200, { description: 'Temos várias opções de recheio.', ...photo('cuca-alema', 'Cucas alemãs com farofa crocante') }),
   P('sonho', 'Sonho', 'doces', 600, { description: 'Temos várias opções de recheio.', featured: true, ...photo('sonhos', 'Sonhos recheados polvilhados com açúcar') }),
   P('fatias-hungaras', 'Fatias húngaras', 'doces', 1500, { description: 'Massa doce com recheio de coco, molhada com calda e leite condensado.', ...photo('fatias-hungaras', 'Fatias húngaras com coco') }),
-  P('lua-de-mel', 'Lua de mel', 'doces', 600, refPhoto('lua-de-mel', 'Doces lua de mel com coco')),
-  P('cueca-virada', 'Cueca virada', 'doces', 1000, refPhoto('cueca-virada', 'Cuecas viradas com açúcar e canela')),
+  P('lua-de-mel', 'Lua de mel', 'doces', 600, photo('lua-de-mel-real', 'Lua de mel coberto com coco')),
+  P('cueca-virada', 'Cueca virada', 'doces', 1000, photo('cueca-virada-real', 'Cuecas viradas com açúcar e canela')),
   P('rosca-creme', 'Rosca com creme', 'doces', 150, refPhoto('rosca-creme', 'Rosca com creme e coco')),
-  P('nozinho', 'Nozinho', 'doces', 4490, { unit: 'kg', ...refPhoto('nozinho', 'Nozinhos com açúcar e canela') }),
+  P('nozinho', 'Nozinho', 'doces', 4490, { unit: 'kg', ...photo('nozinho-real', 'Nozinhos com cobertura e coco') }),
   P('brigadeiro', 'Brigadeiro', 'doces', 500, refPhoto('brigadeiro', 'Brigadeiros')),
   P('palha-italiana', 'Palha italiana', 'doces', 1000, refPhoto('palha-italiana', 'Pedaços de palha italiana')),
   P('mousse', 'Mousse', 'doces', 1300, refPhoto('mousse', 'Taça de mousse')),
 
   // Bolos
-  P('bolo-confeitado', 'Bolo confeitado', 'bolos', 6000, { unit: 'kg' }),
+  P('bolo-confeitado', 'Bolo confeitado', 'bolos', 6000, { unit: 'kg', ...photo('bolo-confeitado', 'Bolo confeitado de creme belga com abacaxi') }),
   P('bolo-aniversario', 'Bolo para aniversário', 'bolos', 8000, { unit: 'kg' }),
 
   // Salgados
-  P('esfirra-frango', 'Esfirra de frango', 'salgados', 1000),
-  P('esfirra-carne', 'Esfirra de carne', 'salgados', 1000),
-  P('esfirra-carne-panela', 'Esfirra de carne de panela', 'salgados', 1200),
-  P('risole', 'Risole', 'salgados', 800),
+  P('esfirra-frango', 'Esfirra de frango', 'salgados', 1000, photo('esfirra-frango', 'Esfirras de frango com gergelim')),
+  P('esfirra-carne', 'Esfirra de carne', 'salgados', 1000, photo('esfirra-carne', 'Esfirras de carne')),
+  P('esfirra-carne-panela', 'Esfirra de carne de panela', 'salgados', 1200, photo('esfirra-carne', 'Esfirras de carne de panela')),
+  P('risole', 'Risole', 'salgados', 800, refPhoto('risole', 'Risole')),
   P('enroladinho-salsicha', 'Enroladinho de salsicha', 'salgados', 800),
-  P('mini-pizza', 'Mini pizza', 'salgados', 900),
-  P('mini-pizza-frango', 'Mini pizza de frango', 'salgados', 1000),
+  P('mini-pizza', 'Mini pizza', 'salgados', 900, photo('mini-pizza', 'Pizza de calabresa e frango com Catupiry')),
+  P('mini-pizza-frango', 'Mini pizza de frango', 'salgados', 1000, photo('mini-pizza', 'Pizza de frango com Catupiry')),
   P('salgado-vulcao', 'Salgado vulcão', 'salgados', 1000),
   P('empadinha', 'Empadinha', 'salgados', 900, { description: 'Recheio de frango com Catupiry.', ...photo('empadinha', 'Empadinhas de frango com Catupiry') }),
   P('salgado-travesseiro', 'Salgado travesseiro', 'salgados', 1000),
@@ -176,18 +176,18 @@ export const products = [
   P('buraco-quente', 'Buraco quente', 'sanduiches', 1000),
 
   // Tapiocas
-  P('tapioca-carne-panela', 'Tapioca de carne de panela', 'tapiocas', 2000),
-  P('tapioca-carne-moida', 'Tapioca de carne moída', 'tapiocas', 1500),
-  P('tapioca-frango', 'Tapioca de frango', 'tapiocas', 1800),
+  P('tapioca-carne-panela', 'Tapioca de carne de panela', 'tapiocas', 2000, refPhoto('tapioca-carne-panela', 'Tapioca de carne')),
+  P('tapioca-carne-moida', 'Tapioca de carne moída', 'tapiocas', 1500, refPhoto('tapioca-carne-moida', 'Tapioca de carne moída')),
+  P('tapioca-frango', 'Tapioca de frango', 'tapiocas', 1800, refPhoto('tapioca-frango', 'Tapioca de frango')),
   P('tapioca-doce', 'Tapioca recheada doce', 'tapiocas', 1200),
   P('tapioca-manteiga-queijo', 'Tapioca manteiga e queijo', 'tapiocas', 1000),
-  P('tapioca-simples', 'Tapioca simples', 'tapiocas', 800),
+  P('tapioca-simples', 'Tapioca simples', 'tapiocas', 800, refPhoto('tapioca-simples', 'Tapioca simples')),
 
   // Cuscuz
-  P('cuscuz-carne-panela', 'Cuscuz de carne de panela', 'cuscuz', 2000),
+  P('cuscuz-carne-panela', 'Cuscuz de carne de panela', 'cuscuz', 2000, photo('cuscuz-carne-panela', 'Cuscuz recheado com carne de panela')),
   P('cuscuz-carne-moida', 'Cuscuz de carne moída', 'cuscuz', 1500),
   P('cuscuz-frango', 'Cuscuz de frango', 'cuscuz', 1800),
-  P('cuscuz-manteiga', 'Cuscuz com manteiga', 'cuscuz', 1000),
+  P('cuscuz-manteiga', 'Cuscuz com manteiga', 'cuscuz', 1000, refPhoto('cuscuz', 'Cuscuz')),
 
   // Adicionais
   P('adicional-catupiry', 'Adicional de Catupiry', 'adicionais', 300),
@@ -225,11 +225,11 @@ export const products = [
   P('coca-zero-lata', 'Coca-Cola Zero lata', 'bebidas', 665),
 
   // Salgados para festa (preço do cento, mínimo 25 unidades)
-  P('festa-mini-esfirras', 'Mini esfirras', 'festa', 14500, { unit: 'cento', description: 'Carne, frango ou calabresa.' }),
-  P('festa-mini-pizzas', 'Mini pizzas', 'festa', 14000, { unit: 'cento', description: 'Calabresa ou frango.' }),
+  P('festa-mini-esfirras', 'Mini esfirras', 'festa', 14500, { unit: 'cento', description: 'Carne, frango ou calabresa.', ...photo('esfirra-frango', 'Esfirras') }),
+  P('festa-mini-pizzas', 'Mini pizzas', 'festa', 14000, { unit: 'cento', description: 'Calabresa ou frango.', ...photo('mini-pizza', 'Pizzas de calabresa e frango') }),
   P('festa-mini-doguinho', 'Mini doguinho', 'festa', 12000, { unit: 'cento' }),
-  P('festa-mini-empadinha', 'Mini empadinha', 'festa', 24000, { unit: 'cento', description: 'Frango com Catupiry.' }),
-  P('festa-tortas', 'Tortas', 'festa', 20000, { unit: 'cento', description: 'Carne ou frango.' }),
+  P('festa-mini-empadinha', 'Mini empadinha', 'festa', 24000, { unit: 'cento', description: 'Frango com Catupiry.', ...photo('empadas', 'Empadas de frango com Catupiry') }),
+  P('festa-tortas', 'Tortas', 'festa', 20000, { unit: 'cento', description: 'Carne ou frango.', ...photo('tortas', 'Fatia de torta de frango') }),
   P('festa-mini-sanduiche', 'Mini sanduíche natural', 'festa', 21000, { unit: 'cento', description: 'Patê de frango ou peito de peru.' }),
   P('festa-mini-fritos', 'Mini fritos', 'festa', 9000, { unit: 'cento' }),
   P('festa-mini-pasteis', 'Mini pastéis', 'festa', 11000, { unit: 'cento' }),
