@@ -21,6 +21,8 @@ export const business = {
   whatsapp: '5569993072803',
   rating: { value: '5,0', count: 13 },
   services: ['Entrega'],
+  // Entregas feitas por serviço terceirizado; a taxa varia conforme o local.
+  delivery: { min: 800, max: 1500, label: 'R$ 8 a R$ 15', note: 'Entrega terceirizada: taxa de R$ 8 a R$ 15, dependendo do local.' },
   slogan: 'Sabor que acolhe, carinho que fica.',
 }
 

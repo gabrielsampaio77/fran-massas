@@ -32,7 +32,7 @@ export function buildOrderMessage(items, total, form) {
   if (form.name.trim()) parts.push(`Nome: ${form.name.trim()}`)
   if (form.mode === 'entrega') {
     parts.push(`Entrega: ${form.address.trim() || '(vou informar o endereço)'}`)
-    parts.push('Taxa de entrega: a combinar')
+    parts.push(`Taxa de entrega (terceirizada): ${business.delivery.label}, conforme o local`)
   } else {
     parts.push('Retirada no local')
   }
@@ -181,7 +181,7 @@ export default function CartDrawer() {
                       <label className="block">
                         <span className="text-sm font-medium text-cocoa">Endereço de entrega</span>
                         <textarea value={form.address} onChange={set('address')} rows={2} autoComplete="street-address" placeholder="Rua, número, bairro e ponto de referência" className="mt-1 w-full rounded-xl border border-caramel/25 bg-cream px-4 py-3 text-base text-cocoa placeholder:text-cocoa/40 focus:border-caramel focus:outline-none" />
-                        <span className="mt-1 block text-[13px] text-cocoa/55">A taxa de entrega é combinada pelo WhatsApp.</span>
+                        <span className="mt-1 block text-[13px] text-cocoa/55">{business.delivery.note} O valor exato é confirmado pelo WhatsApp.</span>
                       </label>
                     ) : (
                       <p className="rounded-xl bg-cream px-4 py-3 text-[14px] text-cocoa/75">
@@ -201,6 +201,13 @@ export default function CartDrawer() {
                     <span className="text-[15px] text-cocoa/70">Total dos produtos</span>
                     <span className="font-serif text-3xl font-semibold text-cocoa">{formatBRL(total)}</span>
                   </div>
+                  {form.mode === 'entrega' && (
+                    <div className="mt-1.5 flex items-baseline justify-between text-[14px] text-cocoa/70">
+                      <span>Entrega terceirizada</span>
+                      <span className="whitespace-nowrap font-medium">+ {business.delivery.label}</span>
+                    </div>
+                  )}
+                  {form.mode === 'entrega' && <p className="mt-0.5 text-[12.5px] text-cocoa/55">A taxa depende do local e é confirmada pelo WhatsApp.</p>}
                   {hasWeight && <p className="mt-1 text-[13px] text-cocoa/55">Itens por kg: o valor final depende da pesagem.</p>}
                   <a
                     href={href}

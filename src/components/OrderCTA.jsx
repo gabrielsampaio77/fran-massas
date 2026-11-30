@@ -28,7 +28,7 @@ export default function OrderCTA() {
           </div>
           {business.services.includes('Entrega') && (
             <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/60 px-4 py-2 text-sm font-medium text-cocoa">
-              <Truck size={17} className="text-caramel-dark" /> Fazemos entrega — consulte a sua região
+              <Truck size={17} className="text-caramel-dark" /> Entrega terceirizada: de {business.delivery.label}, conforme o local
             </p>
           )}
         </Reveal>

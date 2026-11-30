@@ -1,4 +1,4 @@
-import { Clock, MapPin, Navigation, Phone } from 'lucide-react'
+import { Clock, MapPin, Navigation, Phone, Truck } from 'lucide-react'
 import { business, fullAddress, hours, links, waLink, messages } from '../data/site.js'
 import Reveal from './ui/Reveal.jsx'
 import WhatsAppIcon from './ui/WhatsAppIcon.jsx'
@@ -30,6 +30,12 @@ export default function Location() {
                   WhatsApp: {business.phoneDisplay}
                 </a>
               </dd>
+            </div>
+            <div className="flex gap-4">
+              <dt className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-butter text-caramel-dark">
+                <Truck size={20} /><span className="sr-only">Entrega</span>
+              </dt>
+              <dd className="self-center text-cocoa/75">{business.delivery.note}</dd>
             </div>
             <div className="flex gap-4">
               <dt className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-butter text-caramel-dark">
