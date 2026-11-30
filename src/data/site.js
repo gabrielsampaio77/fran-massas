@@ -145,7 +145,7 @@ export const products = [
 
   // Bolos
   P('bolo-confeitado', 'Bolo confeitado', 'bolos', 6000, { unit: 'kg', ...photo('bolo-confeitado', 'Bolo confeitado de creme belga com abacaxi') }),
-  P('bolo-aniversario', 'Bolo para aniversário', 'bolos', 8000, { unit: 'kg' }),
+  P('bolo-aniversario', 'Bolo para aniversário', 'bolos', 8000, { unit: 'kg', ...refPhoto('bolo-aniversario', 'Bolo para aniversário') }),
 
   // Salgados
   P('esfirra-frango', 'Esfirra de frango', 'salgados', 1000, photo('esfirra-frango', 'Esfirras de frango com gergelim')),
@@ -207,12 +207,12 @@ export const products = [
   P('espresso-panna', 'Espresso con panna', 'cafeteria', 800, refPhoto('espresso-panna', 'Espresso con panna')),
 
   // Sucos
-  P('suco-300', 'Suco 300 ml', 'sucos', 1000),
-  P('suco-500', 'Suco 500 ml', 'sucos', 1500),
-  P('suco-maracuja-300', 'Suco de maracujá 300 ml', 'sucos', 1200),
-  P('suco-maracuja-500', 'Suco de maracujá 500 ml', 'sucos', 2000),
-  P('suco-maracuja-1l', 'Suco de maracujá 1 L', 'sucos', 2500),
-  P('suco-mini-saia', 'Suco mini saia 300 ml', 'sucos', 1300),
+  P('suco-300', 'Suco 300 ml', 'sucos', 1000, refPhoto('suco-300', 'Suco 300 ml')),
+  P('suco-500', 'Suco 500 ml', 'sucos', 1500, refPhoto('suco-500', 'Suco 500 ml')),
+  P('suco-maracuja-300', 'Suco de maracujá 300 ml', 'sucos', 1200, refPhoto('suco-maracuja-300', 'Suco de maracujá 300 ml')),
+  P('suco-maracuja-500', 'Suco de maracujá 500 ml', 'sucos', 2000, refPhoto('suco-maracuja-500', 'Suco de maracujá 500 ml')),
+  P('suco-maracuja-1l', 'Suco de maracujá 1 L', 'sucos', 2500, refPhoto('suco-maracuja-1l', 'Suco de maracujá 1 L')),
+  P('suco-mini-saia', 'Suco mini saia 300 ml', 'sucos', 1300, refPhoto('suco-mini-saia', 'Suco mini saia 300 ml')),
 
   // Bebidas
   P('agua-sem-gas', 'Água sem gás', 'bebidas', 300, refPhoto('agua-sem-gas', 'Água sem gás')),
