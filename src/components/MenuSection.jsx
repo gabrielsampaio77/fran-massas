@@ -22,9 +22,6 @@ function MenuItem({ product }) {
         {product.description && <p className="mt-0.5 text-[13.5px] leading-snug text-cocoa/65">{product.description}</p>}
         <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
           <span className="whitespace-nowrap text-[15px] font-bold text-caramel-dark">{priceLabel(product)}</span>
-          {product.image?.illustrative && (
-            <span className="text-[11.5px] text-cocoa/45">{product.image.illustrative === 'ilustração' ? 'ilustração' : 'foto ilustrativa'}</span>
-          )}
         </p>
       </div>
       <AddToCart product={product} compact className="w-[118px] shrink-0 sm:w-[132px]" />
