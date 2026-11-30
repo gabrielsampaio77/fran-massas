@@ -179,32 +179,32 @@ export const products = [
   P('tapioca-carne-panela', 'Tapioca de carne de panela', 'tapiocas', 2000, refPhoto('tapioca-carne-panela', 'Tapioca de carne')),
   P('tapioca-carne-moida', 'Tapioca de carne moída', 'tapiocas', 1500, refPhoto('tapioca-carne-moida', 'Tapioca de carne moída')),
   P('tapioca-frango', 'Tapioca de frango', 'tapiocas', 1800, refPhoto('tapioca-frango', 'Tapioca de frango')),
-  P('tapioca-doce', 'Tapioca recheada doce', 'tapiocas', 1200),
-  P('tapioca-manteiga-queijo', 'Tapioca manteiga e queijo', 'tapiocas', 1000),
+  P('tapioca-doce', 'Tapioca recheada doce', 'tapiocas', 1200, refPhoto('tapioca-doce', 'Tapioca recheada doce')),
+  P('tapioca-manteiga-queijo', 'Tapioca manteiga e queijo', 'tapiocas', 1000, refPhoto('tapioca-manteiga-queijo', 'Tapioca manteiga e queijo')),
   P('tapioca-simples', 'Tapioca simples', 'tapiocas', 800, refPhoto('tapioca-simples', 'Tapioca simples')),
 
   // Cuscuz
   P('cuscuz-carne-panela', 'Cuscuz de carne de panela', 'cuscuz', 2000, photo('cuscuz-carne-panela', 'Cuscuz recheado com carne de panela')),
-  P('cuscuz-carne-moida', 'Cuscuz de carne moída', 'cuscuz', 1500),
-  P('cuscuz-frango', 'Cuscuz de frango', 'cuscuz', 1800),
+  P('cuscuz-carne-moida', 'Cuscuz de carne moída', 'cuscuz', 1500, refPhoto('cuscuz-carne-moida', 'Cuscuz de carne moída')),
+  P('cuscuz-frango', 'Cuscuz de frango', 'cuscuz', 1800, refPhoto('cuscuz-frango', 'Cuscuz de frango')),
   P('cuscuz-manteiga', 'Cuscuz com manteiga', 'cuscuz', 1000, refPhoto('cuscuz', 'Cuscuz')),
 
   // Adicionais
-  P('adicional-catupiry', 'Adicional de Catupiry', 'adicionais', 300),
-  P('adicional-queijo', 'Adicional de queijo', 'adicionais', 200),
-  P('adicional-ovo', 'Adicional de ovo', 'adicionais', 150),
+  P('adicional-catupiry', 'Adicional de Catupiry', 'adicionais', 300, refPhoto('adicional-catupiry', 'Adicional de Catupiry')),
+  P('adicional-queijo', 'Adicional de queijo', 'adicionais', 200, refPhoto('adicional-queijo', 'Adicional de queijo')),
+  P('adicional-ovo', 'Adicional de ovo', 'adicionais', 150, refPhoto('adicional-ovo', 'Adicional de ovo')),
 
   // Cafeteria
-  P('cafe', 'Café', 'cafeteria', 300),
-  P('cafe-com-leite', 'Café com leite', 'cafeteria', 500),
-  P('leite-toddy', 'Leite com Toddy', 'cafeteria', 500),
-  P('cafe-expresso', 'Café expresso', 'cafeteria', 500),
+  P('cafe', 'Café', 'cafeteria', 300, refPhoto('cafe', 'Café')),
+  P('cafe-com-leite', 'Café com leite', 'cafeteria', 500, refPhoto('cafe-com-leite', 'Café com leite')),
+  P('leite-toddy', 'Leite com Toddy', 'cafeteria', 500, refPhoto('leite-toddy', 'Leite com Toddy')),
+  P('cafe-expresso', 'Café expresso', 'cafeteria', 500, refPhoto('cafe-expresso', 'Café expresso')),
   P('cafe-gelado', 'Café gelado', 'cafeteria', 1200, { description: 'Café expresso com leite condensado, chantili e Ovomaltine.', featured: true, ...photo('cafe-gelado', 'Café gelado com chantili e Ovomaltine') }),
-  P('capuccino-tradicional-p', 'Capuccino tradicional P', 'cafeteria', 800),
-  P('capuccino-tradicional-g', 'Capuccino tradicional G', 'cafeteria', 1200),
-  P('capuccino-gourmet-p', 'Capuccino gourmet P', 'cafeteria', 1100),
-  P('capuccino-gourmet-g', 'Capuccino gourmet G', 'cafeteria', 1500),
-  P('espresso-panna', 'Espresso con panna', 'cafeteria', 800),
+  P('capuccino-tradicional-p', 'Capuccino tradicional P', 'cafeteria', 800, refPhoto('capuccino-tradicional-p', 'Capuccino tradicional P')),
+  P('capuccino-tradicional-g', 'Capuccino tradicional G', 'cafeteria', 1200, refPhoto('capuccino-tradicional-g', 'Capuccino tradicional G')),
+  P('capuccino-gourmet-p', 'Capuccino gourmet P', 'cafeteria', 1100, refPhoto('capuccino-gourmet-p', 'Capuccino gourmet P')),
+  P('capuccino-gourmet-g', 'Capuccino gourmet G', 'cafeteria', 1500, refPhoto('capuccino-gourmet-g', 'Capuccino gourmet G')),
+  P('espresso-panna', 'Espresso con panna', 'cafeteria', 800, refPhoto('espresso-panna', 'Espresso con panna')),
 
   // Sucos
   P('suco-300', 'Suco 300 ml', 'sucos', 1000),
@@ -215,24 +215,24 @@ export const products = [
   P('suco-mini-saia', 'Suco mini saia 300 ml', 'sucos', 1300),
 
   // Bebidas
-  P('agua-sem-gas', 'Água sem gás', 'bebidas', 300),
-  P('agua-sem-gas-500', 'Água sem gás 498/500 ml', 'bebidas', 350),
-  P('agua-com-gas-350', 'Água com gás 350 ml', 'bebidas', 350),
-  P('agua-com-gas-500', 'Água com gás 498/500 ml', 'bebidas', 400),
-  P('coca-lata', 'Coca-Cola lata', 'bebidas', 600),
-  P('guarana-lata', 'Guaraná lata', 'bebidas', 550),
-  P('coca-ks', 'Coca-Cola KS', 'bebidas', 700),
-  P('coca-zero-lata', 'Coca-Cola Zero lata', 'bebidas', 665),
+  P('agua-sem-gas', 'Água sem gás', 'bebidas', 300, refPhoto('agua-sem-gas', 'Água sem gás')),
+  P('agua-sem-gas-500', 'Água sem gás 498/500 ml', 'bebidas', 350, refPhoto('agua-sem-gas-500', 'Água sem gás 498/500 ml')),
+  P('agua-com-gas-350', 'Água com gás 350 ml', 'bebidas', 350, refPhoto('agua-com-gas-350', 'Água com gás 350 ml')),
+  P('agua-com-gas-500', 'Água com gás 498/500 ml', 'bebidas', 400, refPhoto('agua-com-gas-500', 'Água com gás 498/500 ml')),
+  P('coca-lata', 'Coca-Cola lata', 'bebidas', 600, refPhoto('coca-lata', 'Coca-Cola lata')),
+  P('guarana-lata', 'Guaraná lata', 'bebidas', 550, refPhoto('guarana-lata', 'Guaraná lata')),
+  P('coca-ks', 'Coca-Cola KS', 'bebidas', 700, refPhoto('coca-ks', 'Coca-Cola KS')),
+  P('coca-zero-lata', 'Coca-Cola Zero lata', 'bebidas', 665, refPhoto('coca-zero-lata', 'Coca-Cola Zero lata')),
 
   // Salgados para festa (preço do cento, mínimo 25 unidades)
   P('festa-mini-esfirras', 'Mini esfirras', 'festa', 14500, { unit: 'cento', description: 'Carne, frango ou calabresa.', ...photo('esfirra-frango', 'Esfirras') }),
   P('festa-mini-pizzas', 'Mini pizzas', 'festa', 14000, { unit: 'cento', description: 'Calabresa ou frango.', ...photo('mini-pizza', 'Pizzas de calabresa e frango') }),
-  P('festa-mini-doguinho', 'Mini doguinho', 'festa', 12000, { unit: 'cento' }),
+  P('festa-mini-doguinho', 'Mini doguinho', 'festa', 12000, { unit: 'cento', ...refPhoto('festa-mini-doguinho', 'Mini doguinho') }),
   P('festa-mini-empadinha', 'Mini empadinha', 'festa', 24000, { unit: 'cento', description: 'Frango com Catupiry.', ...photo('empadas', 'Empadas de frango com Catupiry') }),
   P('festa-tortas', 'Tortas', 'festa', 20000, { unit: 'cento', description: 'Carne ou frango.', ...photo('tortas', 'Fatia de torta de frango') }),
-  P('festa-mini-sanduiche', 'Mini sanduíche natural', 'festa', 21000, { unit: 'cento', description: 'Patê de frango ou peito de peru.' }),
-  P('festa-mini-fritos', 'Mini fritos', 'festa', 9000, { unit: 'cento' }),
-  P('festa-mini-pasteis', 'Mini pastéis', 'festa', 11000, { unit: 'cento' }),
+  P('festa-mini-sanduiche', 'Mini sanduíche natural', 'festa', 21000, { unit: 'cento', description: 'Patê de frango ou peito de peru.', ...refPhoto('festa-mini-sanduiche', 'Mini sanduíche natural') }),
+  P('festa-mini-fritos', 'Mini fritos', 'festa', 9000, { unit: 'cento', ...refPhoto('festa-mini-fritos', 'Mini fritos') }),
+  P('festa-mini-pasteis', 'Mini pastéis', 'festa', 11000, { unit: 'cento', ...refPhoto('festa-mini-pasteis', 'Mini pastéis') }),
 ]
 
 // Itens sem foto usam a ilustração desenhada em /public/images/ilustracoes/<id>.webp
