@@ -13,8 +13,7 @@ export const business = {
   city: 'Ji-Paraná',
   state: 'RO',
   street: 'Rua Antônio Ferreira de Freitas',
-  // Número do estabelecimento ainda não confirmado — preencha quando souber.
-  number: null,
+  number: '431',
   district: 'Jardim Presidencial',
   zip: '76901-019',
   phoneDisplay: '(69) 99307-2803',
@@ -22,6 +21,7 @@ export const business = {
   whatsapp: '5569993072803',
   rating: { value: '5,0', count: 13 },
   services: ['Entrega'],
+  slogan: 'Sabor que acolhe, carinho que fica.',
 }
 
 export const fullAddress = () =>
@@ -43,7 +43,6 @@ export const waLink = (message) =>
 
 export const messages = {
   general: 'Olá! Conheci a Fran Massas pelo site e gostaria de consultar o cardápio e fazer um pedido.',
-  product: (name, price) => `Olá! Vi o cardápio da Fran Massas pelo site e gostaria de pedir: ${name}${price ? ` (${price})` : ''}.`,
 }
 
 // Horários: preencha quando confirmados. Ex.: { days: 'Segunda a sábado', time: '6h às 19h' }
@@ -51,7 +50,7 @@ export const hours = []
 
 // Redes sociais: preencha a URL para exibir o ícone no rodapé.
 export const socials = {
-  instagram: '',
+  instagram: 'https://www.instagram.com/franmassas/',
   facebook: '',
 }
 
@@ -80,142 +79,167 @@ export const images = {
 }
 
 // ------------------------------------------------------------
-//  CATEGORIAS E PRODUTOS
-//  price: null       → mostra "Consulte o preço".
-//  price: 'R$ 0,00'  → mostra o valor confirmado.
-//  featured: true    → aparece em "Nossos Produtos".
+//  CARDÁPIO
+//  price: valor em CENTAVOS (1000 = R$ 10,00).
+//  unit:  'un'    → vendido por unidade
+//         'kg'    → vendido por quilo (o cliente escolhe de 0,5 em 0,5 kg)
+//         'cento' → salgados de festa: preço do cento, pedido de 25 em 25
+//  image: foto em /public/images (opcional)
+//  featured: true → aparece em "Nossos Produtos"
 // ------------------------------------------------------------
+export const units = {
+  un: { step: 1, min: 1, suffix: '' },
+  kg: { step: 0.5, min: 0.5, suffix: '/kg' },
+  cento: { step: 25, min: 25, suffix: ' o cento' },
+}
+
 export const categories = [
-  { id: 'todos', label: 'Todos' },
   { id: 'paes', label: 'Pães' },
   { id: 'recheados', label: 'Pães recheados' },
   { id: 'doces', label: 'Doces' },
+  { id: 'bolos', label: 'Bolos', note: 'Bolos vendidos por quilo. Para encomendas, combine a data pelo WhatsApp.' },
   { id: 'salgados', label: 'Salgados' },
+  { id: 'pasteis', label: 'Pastéis' },
+  { id: 'sanduiches', label: 'Sanduíches' },
+  { id: 'tapiocas', label: 'Tapiocas' },
+  { id: 'cuscuz', label: 'Cuscuz' },
+  { id: 'adicionais', label: 'Adicionais', note: 'Diga nas observações do pedido em qual item vai o adicional.' },
+  { id: 'cafeteria', label: 'Cafeteria' },
+  { id: 'sucos', label: 'Sucos', note: 'Informe o sabor do suco nas observações do pedido.' },
   { id: 'bebidas', label: 'Bebidas' },
+  { id: 'festa', label: 'Salgados para festa', note: 'Pedido mínimo de 25 unidades por tipo. Valores do cento.' },
 ]
 
+const P = (id, name, category, price, extra = {}) => ({ id, name, category, price, unit: 'un', ...extra })
+const photo = (file, alt) => ({ image: img(file, alt) })
+
 export const products = [
-  {
-    id: 'cuca-alema',
-    name: 'Cuca alemã',
-    category: 'doces',
-    description: 'Temos várias opções de recheio.',
-    price: 'R$ 24,00',
-    image: img('cuca-alema', 'Cucas alemãs com farofa crocante'),
-    featured: true,
-  },
-  {
-    id: 'pao-doce-doce-de-leite',
-    name: 'Pão doce com doce de leite',
-    category: 'doces',
-    description: 'Massa leve, macia e com um recheio de doce de leite.',
-    price: 'R$ 16,00',
-    image: img('pao-doce-doce-de-leite', 'Pão doce trançado com doce de leite'),
-    featured: true,
-  },
-  {
-    id: 'cafe-gelado',
-    name: 'Café gelado',
-    category: 'bebidas',
-    description: 'Café expresso com leite condensado, chantili e Ovomaltine.',
-    price: 'R$ 12,00',
-    image: { ...img('cafe-gelado', 'Café gelado com chantili e Ovomaltine'), position: 'center 40%' },
-    featured: true,
-  },
-  {
-    id: 'sonhos',
-    name: 'Sonhos',
-    category: 'doces',
-    description: 'Temos várias opções de recheio.',
-    price: 'R$ 7,00',
-    image: img('sonhos', 'Sonhos recheados polvilhados com açúcar'),
-    featured: true,
-  },
-  {
-    id: 'pao-frango-catupiry',
-    name: 'Pão frango com Catupiry',
-    category: 'recheados',
-    description: 'Um pão recheado com um delicioso frango cremoso e Catupiry.',
-    price: 'R$ 16,00',
-    image: img('pao-frango-catupiry', 'Pão recheado de frango com Catupiry'),
-    featured: true,
-  },
-  {
-    id: 'pao-integral',
-    name: 'Pão 100% integral',
-    category: 'paes',
-    description: 'Feito com açúcar mascavo, aveia, linhaça e castanha.',
-    price: 'R$ 20,00',
-    image: img('pao-integral', 'Pães 100% integrais'),
-    featured: true,
-  },
-  {
-    id: 'fatias-hungaras',
-    name: 'Fatias húngaras',
-    category: 'doces',
-    description: 'Massa doce com recheio de coco, molhada com calda e leite condensado.',
-    price: 'R$ 15,00',
-    image: img('fatias-hungaras', 'Fatias húngaras com coco'),
-  },
-  {
-    id: 'empadinha',
-    name: 'Empadinha',
-    category: 'salgados',
-    description: 'Recheio de frango com Catupiry.',
-    price: 'R$ 9,00',
-    image: img('empadinha', 'Empadinhas de frango com Catupiry'),
-  },
-  {
-    id: 'pao-pizza',
-    name: 'Pão pizza',
-    category: 'recheados',
-    description: 'Recheio de queijo, calabresa, tomate, Catupiry e orégano.',
-    price: 'R$ 16,00',
-    image: img('pao-pizza', 'Pão pizza com gergelim e orégano'),
-  },
-  {
-    id: 'pao-de-milho',
-    name: 'Pão de milho',
-    category: 'paes',
-    description: 'Massa saborosa com gostinho de milho.',
-    price: 'R$ 13,00',
-    image: img('pao-de-milho', 'Pão de milho'),
-  },
-  {
-    id: 'pao-caseiro',
-    name: 'Pão caseiro',
-    category: 'paes',
-    description: 'Massa meio adocicada e super macia.',
-    price: 'R$ 12,00',
-    image: img('pao-caseiro', 'Pães caseiros'),
-  },
-  {
-    id: 'bisnaguinhas',
-    name: 'Bisnaguinhas',
-    category: 'paes',
-    description: 'Massa amanteigada, super macia e saborosa.',
-    price: 'R$ 10,00',
-    image: img('bisnaguinhas', 'Bisnaguinhas'),
-  },
-  {
-    id: 'pao-de-queijo',
-    name: 'Pão de queijo',
-    category: 'salgados',
-    description: 'Uma opção deliciosa para acompanhar seu café.',
-    price: null,
-    image: { src: null, alt: 'Pães de queijo dourados', art: 'paodequeijo', illustrative: true },
-    badge: 'Destaque no Google',
-  },
-  {
-    id: 'berliner',
-    name: 'Berliner',
-    category: 'doces',
-    description: 'Uma delícia para quem gosta de uma pausa mais doce.',
-    price: null,
-    image: { src: null, alt: 'Berliner de confeitaria polvilhado com açúcar', art: 'berliner', illustrative: true },
-    badge: 'Destaque no Google',
-  },
+  // Pães
+  P('pao-frances', 'Pão francês', 'paes', 1600, { unit: 'kg' }),
+  P('pao-caseiro', 'Pão caseiro', 'paes', 1200, { description: 'Massa meio adocicada e super macia.', ...photo('pao-caseiro', 'Pães caseiros') }),
+  P('pao-de-milho', 'Pão de milho', 'paes', 1300, { description: 'Massa saborosa com gostinho de milho.', ...photo('pao-de-milho', 'Pão de milho') }),
+  P('pao-integral', 'Pão 100% integral', 'paes', 2000, { description: 'Feito com açúcar mascavo, aveia, linhaça e castanha.', featured: true, ...photo('pao-integral', 'Pães 100% integrais') }),
+  P('bisnaguinhas', 'Bisnaguinhas', 'paes', 1000, { description: 'Massa amanteigada, super macia e saborosa.', ...photo('bisnaguinhas', 'Bisnaguinhas') }),
+  P('torrada', 'Torrada', 'paes', 800),
+
+  // Pães recheados
+  P('pao-de-frango', 'Pão de frango com Catupiry', 'recheados', 1800, { description: 'Um pão recheado com um delicioso frango cremoso e Catupiry.', featured: true, ...photo('pao-frango-catupiry', 'Pão recheado de frango com Catupiry') }),
+  P('pao-pizza', 'Pão pizza', 'recheados', 1600, { description: 'Recheio de queijo, calabresa, tomate, Catupiry e orégano.', ...photo('pao-pizza', 'Pão pizza com gergelim e orégano') }),
+  P('pao-doce-doce-de-leite', 'Pão doce com doce de leite', 'recheados', 1600, { description: 'Massa leve, macia e com um recheio de doce de leite.', featured: true, ...photo('pao-doce-doce-de-leite', 'Pão doce trançado com doce de leite') }),
+  P('pao-doce-leite-condensado', 'Pão doce com leite condensado', 'recheados', 1300),
+
+  // Doces
+  P('cuca-g', 'Cuca alemã grande', 'doces', 2400, { description: 'Temos várias opções de recheio.', featured: true, ...photo('cuca-alema', 'Cucas alemãs com farofa crocante') }),
+  P('cuca-m', 'Cuca alemã média', 'doces', 1200, { description: 'Temos várias opções de recheio.', ...photo('cuca-alema', 'Cucas alemãs com farofa crocante') }),
+  P('sonho', 'Sonho', 'doces', 600, { description: 'Temos várias opções de recheio.', featured: true, ...photo('sonhos', 'Sonhos recheados polvilhados com açúcar') }),
+  P('fatias-hungaras', 'Fatias húngaras', 'doces', 1500, { description: 'Massa doce com recheio de coco, molhada com calda e leite condensado.', ...photo('fatias-hungaras', 'Fatias húngaras com coco') }),
+  P('lua-de-mel', 'Lua de mel', 'doces', 600),
+  P('cueca-virada', 'Cueca virada', 'doces', 1000),
+  P('rosca-creme', 'Rosca com creme', 'doces', 150),
+  P('nozinho', 'Nozinho', 'doces', 4490, { unit: 'kg' }),
+  P('brigadeiro', 'Brigadeiro', 'doces', 500),
+  P('palha-italiana', 'Palha italiana', 'doces', 1000),
+  P('mousse', 'Mousse', 'doces', 1300),
+
+  // Bolos
+  P('bolo-confeitado', 'Bolo confeitado', 'bolos', 6000, { unit: 'kg' }),
+  P('bolo-aniversario', 'Bolo para aniversário', 'bolos', 8000, { unit: 'kg' }),
+
+  // Salgados
+  P('esfirra-frango', 'Esfirra de frango', 'salgados', 1000),
+  P('esfirra-carne', 'Esfirra de carne', 'salgados', 1000),
+  P('esfirra-carne-panela', 'Esfirra de carne de panela', 'salgados', 1200),
+  P('risole', 'Risole', 'salgados', 800),
+  P('enroladinho-salsicha', 'Enroladinho de salsicha', 'salgados', 800),
+  P('mini-pizza', 'Mini pizza', 'salgados', 900),
+  P('mini-pizza-frango', 'Mini pizza de frango', 'salgados', 1000),
+  P('salgado-vulcao', 'Salgado vulcão', 'salgados', 1000),
+  P('empadinha', 'Empadinha', 'salgados', 900, { description: 'Recheio de frango com Catupiry.', ...photo('empadinha', 'Empadinhas de frango com Catupiry') }),
+  P('salgado-travesseiro', 'Salgado travesseiro', 'salgados', 1000),
+
+  // Pastéis
+  P('pastel-carne', 'Pastel de carne', 'pasteis', 1200),
+  P('pastel-carne-queijo', 'Pastel de carne com queijo', 'pasteis', 1400),
+  P('pastel-frango-catupiry', 'Pastel de frango com Catupiry', 'pasteis', 1500),
+  P('pastel-carne-panela-catupiry', 'Pastel de carne de panela com Catupiry', 'pasteis', 1500),
+
+  // Sanduíches
+  P('sanduiche-natural', 'Sanduíche natural', 'sanduiches', 1000),
+  P('sanduiche-integral', 'Sanduíche integral', 'sanduiches', 1200),
+  P('misto-quente', 'Misto quente', 'sanduiches', 800),
+  P('misto-quente-ovo', 'Misto quente com ovo', 'sanduiches', 1000),
+  P('pao-com-ovo', 'Pão com ovo', 'sanduiches', 500),
+  P('pao-com-queijo', 'Pão com queijo', 'sanduiches', 500),
+  P('pao-de-queijo-recheado', 'Pão de queijo recheado', 'sanduiches', 900),
+  P('buraco-quente', 'Buraco quente', 'sanduiches', 1000),
+
+  // Tapiocas
+  P('tapioca-carne-panela', 'Tapioca de carne de panela', 'tapiocas', 2000),
+  P('tapioca-carne-moida', 'Tapioca de carne moída', 'tapiocas', 1500),
+  P('tapioca-frango', 'Tapioca de frango', 'tapiocas', 1800),
+  P('tapioca-doce', 'Tapioca recheada doce', 'tapiocas', 1200),
+  P('tapioca-manteiga-queijo', 'Tapioca manteiga e queijo', 'tapiocas', 1000),
+  P('tapioca-simples', 'Tapioca simples', 'tapiocas', 800),
+
+  // Cuscuz
+  P('cuscuz-carne-panela', 'Cuscuz de carne de panela', 'cuscuz', 2000),
+  P('cuscuz-carne-moida', 'Cuscuz de carne moída', 'cuscuz', 1500),
+  P('cuscuz-frango', 'Cuscuz de frango', 'cuscuz', 1800),
+  P('cuscuz-manteiga', 'Cuscuz com manteiga', 'cuscuz', 1000),
+
+  // Adicionais
+  P('adicional-catupiry', 'Adicional de Catupiry', 'adicionais', 300),
+  P('adicional-queijo', 'Adicional de queijo', 'adicionais', 200),
+  P('adicional-ovo', 'Adicional de ovo', 'adicionais', 150),
+
+  // Cafeteria
+  P('cafe', 'Café', 'cafeteria', 300),
+  P('cafe-com-leite', 'Café com leite', 'cafeteria', 500),
+  P('leite-toddy', 'Leite com Toddy', 'cafeteria', 500),
+  P('cafe-expresso', 'Café expresso', 'cafeteria', 500),
+  P('cafe-gelado', 'Café gelado', 'cafeteria', 1200, { description: 'Café expresso com leite condensado, chantili e Ovomaltine.', featured: true, ...photo('cafe-gelado', 'Café gelado com chantili e Ovomaltine') }),
+  P('capuccino-tradicional-p', 'Capuccino tradicional P', 'cafeteria', 800),
+  P('capuccino-tradicional-g', 'Capuccino tradicional G', 'cafeteria', 1200),
+  P('capuccino-gourmet-p', 'Capuccino gourmet P', 'cafeteria', 1100),
+  P('capuccino-gourmet-g', 'Capuccino gourmet G', 'cafeteria', 1500),
+  P('espresso-panna', 'Espresso con panna', 'cafeteria', 800),
+
+  // Sucos
+  P('suco-300', 'Suco 300 ml', 'sucos', 1000),
+  P('suco-500', 'Suco 500 ml', 'sucos', 1500),
+  P('suco-maracuja-300', 'Suco de maracujá 300 ml', 'sucos', 1200),
+  P('suco-maracuja-500', 'Suco de maracujá 500 ml', 'sucos', 2000),
+  P('suco-maracuja-1l', 'Suco de maracujá 1 L', 'sucos', 2500),
+  P('suco-mini-saia', 'Suco mini saia 300 ml', 'sucos', 1300),
+
+  // Bebidas
+  P('agua-sem-gas', 'Água sem gás', 'bebidas', 300),
+  P('agua-sem-gas-500', 'Água sem gás 498/500 ml', 'bebidas', 350),
+  P('agua-com-gas-350', 'Água com gás 350 ml', 'bebidas', 350),
+  P('agua-com-gas-500', 'Água com gás 498/500 ml', 'bebidas', 400),
+  P('coca-lata', 'Coca-Cola lata', 'bebidas', 600),
+  P('guarana-lata', 'Guaraná lata', 'bebidas', 550),
+  P('coca-ks', 'Coca-Cola KS', 'bebidas', 700),
+  P('coca-zero-lata', 'Coca-Cola Zero lata', 'bebidas', 665),
+
+  // Salgados para festa (preço do cento, mínimo 25 unidades)
+  P('festa-mini-esfirras', 'Mini esfirras', 'festa', 14500, { unit: 'cento', description: 'Carne, frango ou calabresa.' }),
+  P('festa-mini-pizzas', 'Mini pizzas', 'festa', 14000, { unit: 'cento', description: 'Calabresa ou frango.' }),
+  P('festa-mini-doguinho', 'Mini doguinho', 'festa', 12000, { unit: 'cento' }),
+  P('festa-mini-empadinha', 'Mini empadinha', 'festa', 24000, { unit: 'cento', description: 'Frango com Catupiry.' }),
+  P('festa-tortas', 'Tortas', 'festa', 20000, { unit: 'cento', description: 'Carne ou frango.' }),
+  P('festa-mini-sanduiche', 'Mini sanduíche natural', 'festa', 21000, { unit: 'cento', description: 'Patê de frango ou peito de peru.' }),
+  P('festa-mini-fritos', 'Mini fritos', 'festa', 9000, { unit: 'cento' }),
+  P('festa-mini-pasteis', 'Mini pastéis', 'festa', 11000, { unit: 'cento' }),
 ]
+
+export const formatBRL = (cents) => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+export const priceLabel = (p) => `${formatBRL(p.price)}${units[p.unit].suffix}`
+/** Quantidade legível: 2 · 1,5 kg · 50 un. */
+export const qtyLabel = (p, q) =>
+  p.unit === 'kg' ? `${q.toLocaleString('pt-BR')} kg` : p.unit === 'cento' ? `${q} un.` : `${q}`
+/** Subtotal em centavos para a quantidade escolhida. */
+export const lineTotal = (p, q) => Math.round(p.price * (p.unit === 'cento' ? q / 100 : q))
 
 // Depoimentos reais do Google — não adicione depoimentos inventados.
 export const reviews = [

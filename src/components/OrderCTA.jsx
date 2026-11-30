@@ -1,4 +1,4 @@
-import { Truck } from 'lucide-react'
+import { ShoppingBag, Truck } from 'lucide-react'
 import { business, images, waLink, messages } from '../data/site.js'
 import Photo from './ui/Photo.jsx'
 import Reveal from './ui/Reveal.jsx'
@@ -16,13 +16,15 @@ export default function OrderCTA() {
             Bateu aquela vontade de algo gostoso?
           </h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-cocoa/80">
-            Entre em contato com a Fran Massas para consultar o cardápio e fazer seu pedido.
+            Monte seu pedido no cardápio do site e envie tudo de uma vez pelo WhatsApp da Fran Massas.
           </p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <a href={waLink(messages.general)} target="_blank" rel="noopener noreferrer" className="btn-caramel !min-h-[56px] !px-8 text-base">
-              <WhatsAppIcon size={20} /> Pedir pelo WhatsApp
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#cardapio" className="btn-caramel !min-h-[56px] !px-8 text-base">
+              <ShoppingBag size={20} /> Montar meu pedido
             </a>
-            <span className="text-[15px] font-medium text-caramel-dark">{business.phoneDisplay}</span>
+            <a href={waLink(messages.general)} target="_blank" rel="noopener noreferrer" className="btn-ghost !min-h-[56px]">
+              <WhatsAppIcon size={20} /> {business.phoneDisplay}
+            </a>
           </div>
           {business.services.includes('Entrega') && (
             <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/60 px-4 py-2 text-sm font-medium text-cocoa">

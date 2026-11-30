@@ -1,9 +1,8 @@
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
-import { business, images, products, waLink, messages } from '../data/site.js'
+import { ArrowRight, ShoppingBag } from 'lucide-react'
+import { business, images, priceLabel, products } from '../data/site.js'
 import Photo from './ui/Photo.jsx'
 import Stars from './ui/Stars.jsx'
-import WhatsAppIcon from './ui/WhatsAppIcon.jsx'
 
 const ease = [0.22, 1, 0.36, 1]
 const item = (delay) => ({
@@ -39,8 +38,8 @@ export default function Hero() {
               Conhecer nossos produtos
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </a>
-            <a href={waLink(messages.general)} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-              <WhatsAppIcon size={18} /> Pedir pelo WhatsApp
+            <a href="#cardapio" className="btn-ghost">
+              <ShoppingBag size={18} /> Fazer pedido
             </a>
           </motion.div>
 
@@ -93,7 +92,7 @@ export default function Hero() {
             >
               <p className="text-xs text-cocoa/60">Na foto</p>
               <p className="font-serif text-lg font-semibold leading-tight text-cocoa">{pictured?.name}</p>
-              {pictured?.price && <p className="mt-0.5 text-sm font-medium text-caramel-dark">{pictured.price}</p>}
+              {pictured && <p className="mt-0.5 text-sm font-medium text-caramel-dark">{priceLabel(pictured)}</p>}
             </motion.div>
           </motion.div>
         </div>

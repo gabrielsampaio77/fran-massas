@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
-import { nav, waLink, messages } from '../data/site.js'
-import WhatsAppIcon from './ui/WhatsAppIcon.jsx'
+import { Menu, ShoppingBag, X } from 'lucide-react'
+import { nav } from '../data/site.js'
+import { useCart } from '../cart/CartContext.jsx'
 
 export function Logo({ light = false }) {
   return (
-    <a href="#inicio" className="group flex flex-col leading-none" aria-label="Fran Massas — voltar ao início">
-      <span className={`font-serif text-[26px] font-semibold tracking-tight ${light ? 'text-white' : 'text-caramel-dark'}`}>
-        Fran <span className="italic">Massas</span>
-      </span>
-      <span className={`mt-1 text-[10.5px] font-medium tracking-[0.22em] ${light ? 'text-butter-soft' : 'text-caramel'}`}>
-        PADARIA &amp; CAFETERIA
+    <a href="#inicio" className="group flex items-center gap-2.5" aria-label="Fran Massas — voltar ao início">
+      <img src="/logo-icon.png" alt="" width="183" height="160" className={`h-11 w-auto ${light ? 'rounded-xl bg-cream p-1' : ''}`} />
+      <span className="flex flex-col leading-none">
+        <span className={`font-serif text-[23px] font-semibold tracking-tight ${light ? 'text-white' : 'text-cocoa'}`}>Fran Massas</span>
+        <span className={`mt-1 text-[10px] font-medium tracking-[0.2em] ${light ? 'text-butter-soft' : 'text-caramel-dark'}`}>
+          PADARIA E CAFETERIA
+        </span>
       </span>
     </a>
   )
@@ -20,6 +21,7 @@ export function Logo({ light = false }) {
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const { count, setOpen: openCart } = useCart()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -60,9 +62,20 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={waLink(messages.general)} target="_blank" rel="noopener noreferrer" className="btn-primary hidden !min-h-[44px] !px-5 sm:inline-flex">
-            <WhatsAppIcon size={18} /> Fazer Pedido
-          </a>
+          <button
+            type="button"
+            onClick={() => openCart(true)}
+            aria-label={`Abrir carrinho${count ? ` com ${count} ${count === 1 ? 'item' : 'itens'}` : ''}`}
+            className="btn-primary relative !min-h-[44px] !px-4 sm:!px-5"
+          >
+            <ShoppingBag size={19} />
+            <span className="hidden sm:inline">Carrinho</span>
+            {count > 0 && (
+              <span className="absolute -right-1.5 -top-1.5 grid h-6 min-w-[24px] place-items-center rounded-full bg-caramel-dark px-1.5 text-xs font-bold text-white ring-2 ring-white">
+                {count}
+              </span>
+            )}
+          </button>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -105,13 +118,8 @@ export default function Header() {
                   </motion.li>
                 ))}
               </ul>
-              <a
-                href={waLink(messages.general)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary mt-5 w-full"
-              >
-                <WhatsAppIcon size={18} /> Fazer Pedido
+              <a href="#cardapio" onClick={() => setOpen(false)} className="btn-primary mt-5 w-full">
+                <ShoppingBag size={18} /> Fazer pedido
               </a>
             </nav>
           </motion.div>

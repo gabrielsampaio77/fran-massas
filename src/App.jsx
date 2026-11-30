@@ -9,10 +9,12 @@ import OrderCTA from './components/OrderCTA.jsx'
 import Location from './components/Location.jsx'
 import Footer from './components/Footer.jsx'
 import WhatsAppFloat from './components/WhatsAppFloat.jsx'
+import CartDrawer from './components/CartDrawer.jsx'
+import { CartProvider } from './cart/CartContext.jsx'
 
 export default function App() {
   return (
-    <>
+    <CartProvider>
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
         Pular para o conteúdo
       </a>
@@ -29,6 +31,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppFloat />
-    </>
+      <CartDrawer />
+    </CartProvider>
   )
 }

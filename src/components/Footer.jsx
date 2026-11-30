@@ -1,6 +1,5 @@
 import { Facebook, Instagram, MapPin } from 'lucide-react'
 import { business, fullAddress, nav, socials, waLink, messages } from '../data/site.js'
-import { Logo } from './Header.jsx'
 import WhatsAppIcon from './ui/WhatsAppIcon.jsx'
 
 export default function Footer() {
@@ -13,8 +12,11 @@ export default function Footer() {
     <footer className="bg-caramel-dark text-white">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.3fr]">
         <div>
-          <Logo light />
-          <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/80">
+          <a href="#inicio" aria-label="Fran Massas — voltar ao início" className="inline-block rounded-3xl bg-cream px-6 py-4">
+            <img src="/logo.png" alt="Fran Massas Padaria e Cafeteria" width="900" height="641" loading="lazy" className="h-24 w-auto" />
+          </a>
+          <p className="mt-5 max-w-xs font-serif text-lg italic text-butter-soft">{business.slogan}</p>
+          <p className="mt-2 max-w-xs text-[15px] leading-relaxed text-white/80">
             Padaria e cafeteria em Ji-Paraná, com pães, cafés e delícias para o café da manhã e o lanche da tarde.
           </p>
           {socialLinks.length > 0 && (
