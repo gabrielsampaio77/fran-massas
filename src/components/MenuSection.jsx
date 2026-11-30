@@ -4,6 +4,7 @@ import { Info, Search, X } from 'lucide-react'
 import { categories, priceLabel, products } from '../data/site.js'
 import AddToCart from './AddToCart.jsx'
 import Photo from './ui/Photo.jsx'
+import CategoryIcon, { CategoryTile } from './ui/CategoryIcon.jsx'
 import SectionHeading from './ui/SectionHeading.jsx'
 
 const normalize = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -11,8 +12,12 @@ const normalize = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(
 function MenuItem({ product }) {
   return (
     <li className="flex items-center gap-3 rounded-2xl border border-[#F3E7D3] bg-white p-3 transition-shadow hover:shadow-soft sm:gap-4">
-      {product.image && <Photo image={product.image} className="h-16 w-16 shrink-0 rounded-xl sm:h-[4.5rem] sm:w-[4.5rem]" />}
-      <div className={`min-w-0 flex-1 ${product.image ? '' : 'pl-1'}`}>
+      {product.image ? (
+        <Photo image={product.image} className="h-16 w-16 shrink-0 rounded-xl sm:h-[4.5rem] sm:w-[4.5rem]" />
+      ) : (
+        <CategoryTile category={product.category} className="h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]" />
+      )}
+      <div className="min-w-0 flex-1">
         <h4 className="font-sans text-[15.5px] font-bold leading-snug text-cocoa">{product.name}</h4>
         {product.description && <p className="mt-0.5 text-[13.5px] leading-snug text-cocoa/65">{product.description}</p>}
         <p className="mt-1 whitespace-nowrap text-[15px] font-bold text-caramel-dark">{priceLabel(product)}</p>
@@ -97,7 +102,12 @@ export default function MenuSection() {
           {groups.map((g) => (
             <div key={g.id}>
               <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-caramel/20 pb-3">
-                <h3 className="font-serif text-2xl font-semibold text-cocoa sm:text-[1.7rem]">{g.label}</h3>
+                <h3 className="flex items-center gap-3 font-serif text-2xl font-semibold text-cocoa sm:text-[1.7rem]">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-butter text-caramel-dark">
+                    <CategoryIcon category={g.id} size={20} />
+                  </span>
+                  {g.label}
+                </h3>
                 <span className="text-sm text-cocoa/50">
                   {g.items.length} {g.items.length === 1 ? 'opção' : 'opções'}
                 </span>
